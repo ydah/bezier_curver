@@ -32,5 +32,5 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
 
-  spec.add_dependency 'ruby2d', '~> 0.12'
+  spec.add_dependency 'ruby2d', '>= 0.12', '< 2'
 end

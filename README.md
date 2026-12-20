@@ -35,6 +35,8 @@ Or install it yourself as:
 $ gem install bezier_curver
 ```
 
+Ruby2D 1.x uses SDL3. If the installer reports that the native extension was not built, run `ruby2d setup` (or `bundle exec ruby2d setup` with Bundler).
+
 ## Usage
 
 Run the tool from command line:

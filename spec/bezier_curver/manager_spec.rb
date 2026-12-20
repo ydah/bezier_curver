@@ -54,7 +54,7 @@ RSpec.describe BezierCurver::Manager do
 
         allow(Line).to receive(:new).and_wrap_original do |original, *args|
           opts = args.first
-          blue_line_created = true if opts[:color] == 'blue' && opts[:width] == 2
+          blue_line_created = true if opts[:color] == 'blue' && (opts[:stroke_width] || opts[:width]) == 2
           original.call(*args)
         end
 
@@ -105,5 +105,17 @@ RSpec.describe BezierCurver::Manager do
       created_circles.each { |circle| expect(circle).to be_removed }
       created_lines.each { |line| expect(line).to be_removed }
     end
+  end
+end
+
+RSpec.describe 'Ruby2D line rendering' do
+  it 'builds control lines and curve segments without opening a window' do
+    allow(Ruby2D::Window).to receive(:add)
+    allow(Ruby2D::Window).to receive(:remove)
+    manager = BezierCurver::Manager.new
+
+    5.times { |i| manager.add_control_point(i, i) }
+
+    expect(Ruby2D::Window).to have_received(:add).with(a_kind_of(Ruby2D::Line)).at_least(:once)
   end
 end

@@ -2,6 +2,8 @@
 
 module BezierCurver
   class Manager
+    LINE_WIDTH_KEY = Ruby2D::Line.method_defined?(:stroke_width) ? :stroke_width : :width
+
     attr_reader :control_points
 
     def initialize
@@ -53,7 +55,7 @@ module BezierCurver
           line = Line.new(
             x1: p1[0], y1: p1[1],
             x2: p2[0], y2: p2[1],
-            width: 2,
+            LINE_WIDTH_KEY => 2,
             color: 'blue'
           )
           @curve_lines << line
@@ -69,7 +71,7 @@ module BezierCurver
         line = Line.new(
           x1: p1[0], y1: p1[1],
           x2: p2[0], y2: p2[1],
-          width: 1,
+          LINE_WIDTH_KEY => 1,
           color: 'gray',
           opacity: 0.5
         )
