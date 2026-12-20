@@ -9,7 +9,8 @@ on:
   pull_request:
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Ruby 3.2's native extension headers work with Ubuntu 24.04's toolchain.
+    runs-on: ubuntu-24.04
     name: Ruby ${{ matrix.ruby }}
     strategy:
       matrix:
